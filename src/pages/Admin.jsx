@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import API from "../services/api";
 import Toast from "../components/Toast";
 
@@ -10,16 +10,15 @@ export default function Admin() {
 	const [toast, setToast] = useState("");
 	const [showToast, setShowToast] = useState(false);
 
-	const fetchComplaints = async () => {
+	const fetchComplaints = useCallback(async () => {
 		const res = await API.get(`/complaints?page=${page}`);
-
 		setComplaints(res.data.complaints);
 		setTotalPages(res.data.totalPages);
-	};
+	}, [page]);
 
 	useEffect(() => {
 		fetchComplaints();
-	}, [page]);
+	}, [fetchComplaints]);
 
 	const updateStatus = async (id, status) => {
 		try {
@@ -83,6 +82,7 @@ export default function Admin() {
 								<img
 									src={`http://localhost:5000/uploads/${c.evidence}`}
 									width="200"
+									alt="Complaint evidence"
 								/>
 							)}
 

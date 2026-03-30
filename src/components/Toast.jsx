@@ -7,7 +7,7 @@ export default function Toast({ message, show, setShow }) {
       const timer = setTimeout(() => setShow(false), 2500);
       return () => clearTimeout(timer);
     }
-  }, [show]);
+  }, [show, setShow]);
 
   if (!show) return null;
 

@@ -18,7 +18,7 @@ export default function FileUploadPreview({ setForm, form }) {
       <input type="file" onChange={handleFile} />
 
       {preview && (
-        <img src={preview} alt="" width="200" style={{ marginTop: "10px" }} />
+        <img src={preview} alt="Complaint evidence" width="200" style={{ marginTop: "10px" }} />
       )}
     </div>
   );
