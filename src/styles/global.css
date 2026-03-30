@@ -1,0 +1,307 @@
+/* =========================
+   ROOT VARIABLES
+========================= */
+:root {
+  --bg: #020617;
+  --bg-secondary: #0f172a;
+  --card: rgba(30, 41, 59, 0.6);
+  --border: rgba(255, 255, 255, 0.1);
+
+  --primary: #3b82f6;
+  --accent: #22d3ee;
+  --danger: #f87171;
+  --success: #22c55e;
+
+  --text: #ffffff;
+  --text-muted: #94a3b8;
+
+  --radius: 14px;
+  --gap: 20px;
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(circle at top, var(--bg-secondary), var(--bg));
+  color: var(--text);
+  line-height: 1.5;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+h1 {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+h3 {
+  font-size: clamp(18px, 2vw, 22px);
+}
+
+p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+  min-height: 92vh;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+/* =========================
+   GRID SYSTEM
+========================= */
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* =========================
+   FLEX SYSTEM
+========================= */
+.flex {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: 0.3s ease;
+}
+
+.glass:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.15);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-size: 14px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  opacity: 0.95;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 14px;
+}
+
+textarea {
+  resize: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* =========================
+   FILE UPLOAD BOX
+========================= */
+.upload-box {
+  border: 2px dashed var(--border);
+  padding: 20px;
+  text-align: center;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.upload-box:hover {
+  border-color: var(--accent);
+}
+
+/* =========================
+   STATUS TRACKER
+========================= */
+.status-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-step {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #1e293b;
+  font-size: 12px;
+}
+
+.status-active {
+  background: var(--success);
+  color: black;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  backdrop-filter: blur(12px);
+  background: rgba(2, 6, 23, 0.8);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  max-height: 8vh;
+}
+
+.navbar-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-links a.active {
+  color: var(--accent);
+}
+
+/* =========================
+   CHART CONTAINER
+========================= */
+.chart-box {
+  height: 500px;
+  width: 100%;
+}
+
+/* =========================
+   LOADER
+========================= */
+.loader {
+  text-align: center;
+  padding: 20px;
+  color: var(--accent);
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+.empty {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+}
+
+/* =========================
+   RESPONSIVE FIXES
+========================= */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  .navbar-inner {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .glass {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
